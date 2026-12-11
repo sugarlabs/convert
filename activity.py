@@ -188,14 +188,14 @@ class ConvertActivity(activity.Activity):
             num_value = float(num_value.replace(',', ''))
             decimals = str(len(str(num_value).split('.')[-1]))
             fmt = '%.' + decimals + 'f'
-            new_value = locale.format(fmt, float(num_value))
+            new_value = locale.format_string(fmt, float(num_value))
             new_value = new_value.rstrip("0")
             if new_value[-1] == '.':
                 new_value = new_value[0:len(new_value) - 1]
             convert_value = str(self.convert(num_value, direction))
             decimals = str(len(convert_value.split('.')[-1]))
             fmt = '%.' + decimals + 'f'
-            new_convert = locale.format(fmt, float(convert_value))
+            new_convert = locale.format_string(fmt, float(convert_value))
             new_convert = new_convert.rstrip("0")
             if new_convert[-1] == '.':
                 new_convert = new_convert[0:len(new_convert) - 1]
@@ -288,7 +288,7 @@ class ConvertActivity(activity.Activity):
     def _insert_text_cb(self, entry, text, length, position):
         for char in text:
             if char == "-" and \
-               entry.get_text() is "" and len(text) == 1:
+               entry.get_text() == "" and len(text) == 1:
                 return False
             elif not re.match('[0-9,.]', char):
                 entry.emit_stop_by_name('insert-text')
@@ -308,7 +308,7 @@ class ConvertActivity(activity.Activity):
             'direction': direction,
         }
         self.metadata['state'] = json.dumps(state)
-        file(file_path, 'w').close()
+        open(file_path, "w").close()
 
     def read_file(self, file_path):
         if 'state' in self.metadata:
